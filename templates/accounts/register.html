@@ -1,0 +1,207 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Register Account | StylInto{% endblock %}
+{% block content %}
+    <main id="sx-main">
+        <section class="sx-pagehead">
+            <div class="sx-wrap">
+                <nav aria-label="Breadcrumb"><ol class="sx-crumbs"><li><a href="{% url 'home' %}">Home</a></li><li><a href="{% url 'account' %}">Account</a></li><li aria-current="page">Register</li></ol></nav>
+                <p class="sx-eyebrow">Join Stylinto</p>
+                <h1 class="sx-pagehead__title">Register Account</h1>
+                <p class="sx-pagehead__lead">If you already have an account with us, please login at the <a href="{% url 'login' %}">login page</a>.</p>
+            </div>
+        </section>
+        <section class="sx-auth">
+            <div class="sx-wrap sx-auth__split">
+                <form class="sx-form sx-auth__card" method="post" novalidate>
+                    {% csrf_token %}
+                    {% if form.non_field_errors %}
+                        <div class="sx-form-note" role="alert">{{ form.non_field_errors }}</div>
+                    {% endif %}
+                    {% if messages %}
+                        {% for message in messages %}
+                            <div class="sx-form-note" role="alert">{{ message }}</div>
+                        {% endfor %}
+                    {% endif %}
+                    <input type="hidden" name="customer_group_id" value="1">
+                    <fieldset class="sx-fieldset" id="account">
+                        <legend>Your Personal Details</legend>
+                        <div class="sx-form-grid">
+                            <div class="sx-field">
+                                <label for="{{ form.username.id_for_label }}">Username <span class="sx-req"
+                                                                                             aria-hidden="true">*</span></label>
+                                {{ form.username }}
+                                {{ form.username.errors }}
+                            </div>
+                            <div class="sx-field">
+                                <label for="input-firstname">First Name <span class="sx-req"
+                                                                              aria-hidden="true">*</span></label>
+                                {{ form.first_name }}
+                                {{ form.first_name.errors }}
+                            </div>
+                            <div class="sx-field">
+                                <label for="input-lastname">Last Name <span class="sx-req"
+                                                                            aria-hidden="true">*</span></label>
+                                {{ form.last_name }}
+                                {{ form.last_name.errors }}
+                            </div>
+                            <div class="sx-field">
+                                <label for="input-email">E-Mail <span class="sx-req" aria-hidden="true">*</span></label>
+                                {{ form.email }}
+                                {{ form.email.errors }}
+                            </div>
+                            <div class="sx-field">
+                                <label for="input-telephone">Telephone <span class="sx-req"
+                                                                             aria-hidden="true">*</span></label>
+                                <input class="sx-input"
+                                       type="tel"
+                                       id="input-telephone"
+                                       name="telephone"
+                                       autocomplete="tel"
+                                       required>
+                            </div>
+                            <div class="sx-field">
+                                <label for="input-fax">Fax</label>
+                                <input class="sx-input" type="text" id="input-fax" name="fax">
+                            </div>
+                        </div>
+                    </fieldset>
+                    <fieldset class="sx-fieldset" id="address">
+                        <legend>Your Address</legend>
+                        <div class="sx-form-grid">
+                            <div class="sx-field">
+                                <label for="input-company">Company</label>
+                                <input class="sx-input"
+                                       type="text"
+                                       id="input-company"
+                                       name="company"
+                                       autocomplete="organization">
+                            </div>
+                            <div class="sx-field">
+                                <label for="input-address-1">Address 1 <span class="sx-req"
+                                                                             aria-hidden="true">*</span></label>
+                                <input class="sx-input"
+                                       type="text"
+                                       id="input-address-1"
+                                       name="address_1"
+                                       autocomplete="address-line1"
+                                       required>
+                            </div>
+                            <div class="sx-field">
+                                <label for="input-address-2">Address 2</label>
+                                <input class="sx-input"
+                                       type="text"
+                                       id="input-address-2"
+                                       name="address_2"
+                                       autocomplete="address-line2">
+                            </div>
+                            <div class="sx-field">
+                                <label for="input-city">City <span class="sx-req" aria-hidden="true">*</span></label>
+                                <input class="sx-input"
+                                       type="text"
+                                       id="input-city"
+                                       name="city"
+                                       autocomplete="address-level2"
+                                       required>
+                            </div>
+                            <div class="sx-field">
+                                <label for="input-postcode">Post Code <span class="sx-req"
+                                                                            aria-hidden="true">*</span></label>
+                                <input class="sx-input"
+                                       type="text"
+                                       id="input-postcode"
+                                       name="postcode"
+                                       autocomplete="postal-code"
+                                       required>
+                            </div>
+                            <div class="sx-field">
+                                <label for="input-country">Country <span class="sx-req"
+                                                                         aria-hidden="true">*</span></label>
+                                <select class="sx-input" id="input-country" name="country_id" required>
+                                    <option value="">--- Please Select ---</option>
+                                    <option value="1">India</option>
+                                    <option value="2">U.K</option>
+                                    <option value="3">U.S.A</option>
+                                    <option value="4">Japan</option>
+                                    <option value="5">Malaysia</option>
+                                </select>
+                            </div>
+                            <div class="sx-field">
+                                <label for="input-zone">Region / State <span class="sx-req"
+                                                                             aria-hidden="true">*</span></label>
+                                <select class="sx-input" id="input-zone" name="zone_id" required>
+                                    <option value="">--- Please Select ---</option>
+                                    <option value="3513">Gujarat</option>
+                                    <option value="3514">Manchester</option>
+                                    <option value="3515">New Jersey</option>
+                                    <option value="3516">Tokyo</option>
+                                    <option value="3517">Johor</option>
+                                </select>
+                            </div>
+                        </div>
+                    </fieldset>
+                    <fieldset class="sx-fieldset">
+                        <legend>Your Password</legend>
+                        <div class="sx-form-grid">
+                            <div class="sx-field">
+                                <label for="input-password">Password <span class="sx-req"
+                                                                           aria-hidden="true">*</span></label>
+                                {{ form.password1 }}
+                                {{ form.password1.errors }}
+                                <small class="sx-hint">At least 8 characters.</small>
+                            </div>
+                            <div class="sx-field">
+                                <label for="input-confirm">Password Confirm <span class="sx-req"
+                                                                                  aria-hidden="true">*</span></label>
+                                {{ form.password2 }}
+                                {{ form.password2.errors }}
+                            </div>
+                        </div>
+                    </fieldset>
+                    <fieldset class="sx-fieldset">
+                        <legend>Newsletter</legend>
+                        <div class="sx-inline-radios">
+                            <span>Subscribe</span>
+                            <label class="sx-radio">
+                                <input type="radio" name="newsletter" value="1">
+                                <span>Yes</span>
+                            </label>
+                            <label class="sx-radio">
+                                <input type="radio" name="newsletter" value="0" checked>
+                                <span>No</span>
+                            </label>
+                        </div>
+                    </fieldset>
+                    <div class="sx-form__end">
+                        <label class="sx-check"><input type="checkbox" value="1" name="agree" id="agree1" required> <span>I have read and agree to the <a class="agree" href="{% url 'faq' %}#privacy"><b>Privacy Policy</b></a></span></label>
+                        <button type="submit"
+                                class="sx-btn">Continue <i class="fas fa-arrow-right"
+                                                           aria-hidden="true"></i></button>
+                    </div>
+                    <p class="sx-form-note sx-form-note--ok"
+                       role="status"
+                       tabindex="-1"
+                       hidden><i class="fas fa-circle-check" aria-hidden="true"></i> Your account has been created — a welcome email is on its way. <a href="account.html">Go to your account</a>.</p>
+                </form>
+                <aside class="sx-auth__aside">
+                    <img src="{% static 'images/pro9.jpg' %}"
+                         alt="Runway model in a black dress"
+                         width="260"
+                         height="280"
+                         loading="lazy">
+                    <div>
+                        <p class="sx-auth__aside-title">Why join Stylinto?</p>
+                        <ul class="sx-ticks">
+                            <li>Check out faster with saved addresses</li>
+                            <li>Track orders and returns in one place</li>
+                            <li>Save favourites to your wishlist</li>
+                            <li>Early access to new drops and sales</li>
+                        </ul>
+                    </div>
+                </aside>
+            </div>
+        </section>
+        <button type="button" id="back-to-top" aria-label="Back to top">
+            <i class="fas fa-arrow-up" aria-hidden="true"></i>
+        </button>
+{% endblock %}

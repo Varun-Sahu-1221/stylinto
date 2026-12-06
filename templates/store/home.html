@@ -1,0 +1,264 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}StylInto | Fashion for Everyone{% endblock %}
+{% block content %}
+    <section class="sx-hero" aria-label="New season collection">
+        <div class="sx-wrap sx-hero__in">
+            <div class="sx-hero__copy">
+                <p class="sx-eyebrow">Autumn / Winter 2026 collection</p>
+                <p class="sx-hero__title">Dressed for the <em>moment</em>, made to last.</p>
+                <p class="sx-hero__lead">Soft knits, easy denim and statement pieces for women, men and children. New drops every Friday, free returns for 30 days.</p>
+                <div class="sx-hero__cta">
+                    <a class="sx-btn" href="{% url 'product' %}">
+                        Shop the collection <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                    </a>
+                    <a class="sx-btn sx-btn--ghost" href="{% url 'about' %}">Our story</a>
+                </div>
+                <ul class="sx-hero__facts">
+                    <li><strong>120+</strong> new styles</li>
+                    <li><strong>Free</strong> 30-day returns</li>
+                    <li><strong>4.8 <i class="fas fa-star" aria-hidden="true"></i></strong> 2,300 reviews</li>
+                </ul>
+            </div>
+            <div class="sx-hero__media">
+                <img src="{% static 'images/banner2.jpg' %}"
+                     alt="Model wearing a black fur-collar coat from the new collection"
+                     width="1350"
+                     height="927"
+                     fetchpriority="high">
+                <div class="sx-hero__sticker" aria-hidden="true">
+                    <svg viewBox="0 0 120 120">
+                        <defs>
+                        <path id="sx-circ" d="M60,60 m-45,0 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0" />
+                        </defs>
+                        <text>
+                        <textPath href="#sx-circ" textLength="280" lengthAdjust="spacing">New arrivals ✦ New arrivals ✦ </textPath>
+                        </text>
+                    </svg>
+                    <i class="fas fa-arrow-down"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="sx-section sx-arrivals">
+        <div class="sx-wrap">
+            <div class="sx-head">
+                <h2>NEW ARRIVALS</h2>
+                <p>Two edits we can't stop wearing — both a quarter off this week.</p>
+            </div>
+            <div class="sx-promo-grid">
+                {% for promotion in promotions %}
+                    <article class="sx-promo">
+                        {% if forloop.first %}
+                            <img src="{% static 'images/fashion1.jpg' %}"
+                                 alt="Dress collection"
+                                 width="555"
+                                 height="265"
+                                 loading="lazy">
+                        {% else %}
+                            <img src="{% static 'images/fashion2.jpg' %}"
+                                 alt="Outerwear collection"
+                                 width="555"
+                                 height="265"
+                                 loading="lazy">
+                        {% endif %}
+                        <div class="sx-promo__overlay">
+                            <p class="sx-promo__kicker">{{ promotion.name }}</p>
+                            <div class="sx-promo__deal">
+                                <h1>{{ promotion.discount_percentage }} %</h1>
+                                <h1>off</h1>
+                            </div>
+                            <a class="sx-btn sx-btn--light"
+                               href="{% url 'product' %}?promotion={{ promotion.id }}">SHOP NOW</a>
+                        </div>
+                    </article>
+                {% empty %}
+                    <p>No active promotions right now.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+    <div class="sx-marquee" aria-hidden="true">
+        <div class="sx-marquee__track">
+            <span>Knitwear</span><span class="sx-marquee__dot">✦</span>
+            <span>Denim</span><span class="sx-marquee__dot">✦</span>
+            <span>Dresses</span><span class="sx-marquee__dot">✦</span>
+            <span>Kurtas &amp; Kurtis</span><span class="sx-marquee__dot">✦</span>
+            <span>Leggings</span><span class="sx-marquee__dot">✦</span>
+            <span>Shirts</span><span class="sx-marquee__dot">✦</span>
+            <span>Outerwear</span><span class="sx-marquee__dot">✦</span>
+            <span>Kidswear</span><span class="sx-marquee__dot">✦</span>
+            <span>Knitwear</span><span class="sx-marquee__dot">✦</span>
+            <span>Denim</span><span class="sx-marquee__dot">✦</span>
+            <span>Dresses</span><span class="sx-marquee__dot">✦</span>
+            <span>Kurtas &amp; Kurtis</span><span class="sx-marquee__dot">✦</span>
+            <span>Leggings</span><span class="sx-marquee__dot">✦</span>
+            <span>Shirts</span><span class="sx-marquee__dot">✦</span>
+            <span>Outerwear</span><span class="sx-marquee__dot">✦</span>
+            <span>Kidswear</span><span class="sx-marquee__dot">✦</span>
+        </div>
+    </div>
+    <section class="sx-section sx-featured">
+        <div class="sx-wrap">
+            <div class="sx-head sx-head--row">
+                <h2>FEATURED PRODUCTS</h2>
+                <a class="sx-link" href="{% url 'product' %}">
+                    View all <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                </a>
+            </div>
+            <div class="sx-grid">
+                {% for product in featured_products %}
+                    <article class="sx-card">
+                        <div class="sx-card__media{% if alternate_image %} has-alt{% endif %}">
+                            <a class="sx-card__img"
+                               href="{% url 'product_detail' product.slug %}"
+                               tabindex="-1"
+                               aria-hidden="true">
+                                <img class="sx-card__main"
+                                     src="{{ product.image.url }}"
+                                     alt="{{ product.name }}"
+                                     width="265"
+                                     height="330"
+                                     loading="lazy">
+                            </a>
+                            <button type="button"
+                                    class="sx-card__fav"
+                                    data-wishlist-button
+                                    data-product-id="{{ product.id }}"
+                                    data-product-name="{{ product.name }}"
+                                    aria-pressed="false"
+                                    aria-label="Add {{ product.name }} to wishlist">
+                                <i class="fa-regular fa-heart" aria-hidden="true"></i>
+                            </button>
+                            <div class="sx-card__quick">
+                                <a class="sx-quick" href="{% url 'add_to_cart' product.id %}">
+                                    <i class="fas fa-bag-shopping" aria-hidden="true"></i>
+                                    Add to cart
+                                </a>
+                                <a class="tv-nohref sx-quick sx-quick--icon"
+                                   aria-label="Compare {{ product.name }}">
+                                    <i class="fas fa-shuffle" aria-hidden="true"></i>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="sx-card__body">
+                            <p class="sx-card__cat">
+                                {% if product.category %}
+                                    {{ product.category.name }}
+                                {% else %}
+                                    General
+                                {% endif %}
+                            </p>
+                            <p class="sx-card__name">
+                                <a href="{% url 'product_detail' product.slug %}">{{ product.name }}</a>
+                            </p>
+                            <p class="sx-card__price">
+                                {% if product.discount_price %}
+                                    <del>₹{{ product.price }}</del>
+                                    ₹{{ product.final_price }}
+                                {% else %}
+                                    ₹{{ product.price }}
+                                {% endif %}
+                            </p>
+                        </div>
+                    </article>
+                {% empty %}
+                    <p>No featured products are available right now.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+    <section class="sx-section sx-looks">
+        <div class="sx-wrap">
+            <div class="sx-head sx-head--row">
+                <h2>our PRODUCTS</h2>
+                <p>Straight from the runway — tap a look to shop every piece.</p>
+            </div>
+            <div class="sx-looks__grid">
+                {% for product in our_products %}
+                    <a class="sx-look" href="{% url 'product_detail' product.slug %}">
+                        <img src="{{ product.image.url }}"
+                             alt="{{ product.name }}"
+                             width="265"
+                             height="330"
+                             loading="lazy">
+                        <span class="sx-look__cap">
+                            <small>Look 0{{ forloop.counter }}</small>
+                            {{ product.name }}
+                            <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                        </span>
+                    </a>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+    <section class="sx-section sx-brands" id="brands">
+        <div class="sx-wrap">
+            <div class="sx-head sx-head--center">
+                <h2>Top brands</h2>
+            </div>
+            <ul class="sx-brands__grid">
+                <li>
+                    <img src="{% static 'images/brand1.png' %}?v=2"
+                         alt="Partner brand 1"
+                         loading="lazy">
+                </li>
+                <li>
+                    <img src="{% static 'images/brand2.png' %}"
+                         alt="Partner brand 2"
+                         loading="lazy">
+                </li>
+                <li>
+                    <img src="{% static 'images/brand3.png' %}"
+                         alt="Partner brand 3"
+                         loading="lazy">
+                </li>
+                <li>
+                    <img src="{% static 'images/brand4.png' %}"
+                         alt="Partner brand 4"
+                         loading="lazy">
+                </li>
+                <li>
+                    <img src="{% static 'images/brand5.png' %}"
+                         alt="Partner brand 5"
+                         loading="lazy">
+                </li>
+                <li>
+                    <img src="{% static 'images/brand6.png' %}"
+                         alt="Partner brand 6"
+                         loading="lazy">
+                </li>
+                <li>
+                    <img src="{% static 'images/brand7.png' %}"
+                         alt="Partner brand 7"
+                         loading="lazy">
+                </li>
+                <li>
+                    <img src="{% static 'images/brand8.png' %}"
+                         alt="Partner brand 8"
+                         loading="lazy">
+                </li>
+            </ul>
+        </div>
+    </section>
+    <section class="sx-perks" aria-label="Why shop with us">
+        <div class="sx-wrap sx-perks__grid">
+            <div class="sx-perk">
+                <i class="fas fa-truck-fast" aria-hidden="true"></i>
+                <p><strong>Free shipping</strong> on orders</p>
+            </div>
+            <div class="sx-perk">
+                <i class="fas fa-rotate-left" aria-hidden="true"></i>
+                <p><strong>30-day returns</strong> no questions asked</p>
+            </div>
+            <div class="sx-perk">
+                <i class="fas fa-lock" aria-hidden="true"></i>
+                <p><strong>Secure checkout</strong> cards, PayPal &amp; Apple Pay</p>
+            </div>
+            <div class="sx-perk">
+                <i class="fa-regular fa-comments" aria-hidden="true"></i>
+                <p><strong>Style help</strong> 7 days a week</p>
+            </div>
+        </div>
+    </section>
+{% endblock %}

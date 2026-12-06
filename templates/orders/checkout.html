@@ -1,0 +1,435 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Checkout | StylInto{% endblock %}
+{% block content %}
+    {% if order_success %}
+        <div class="alert alert-success">
+            <h3>Thank you for your order!</h3>
+            <p>Your order has been placed successfully.</p>
+            <p>Order Number: #{{ order.id }}</p>
+        </div>
+    {% elif cart %}
+        {% if checkout_error %}
+            <div class="alert alert-danger">{{ checkout_error }}</div>
+        {% endif %}
+        <form method="post" action="{% url 'checkout' %}" novalidate>
+            {% csrf_token %}
+            <section class="sx-pagehead">
+                <div class="sx-wrap">
+                    <nav aria-label="Breadcrumb">
+                        <ol class="sx-crumbs">
+                            <li><a href="{% url 'home' %}">Home</a></li>
+                            <li><a href="{% url 'cart' %}">Shopping cart</a></li>
+                            <li aria-current="page">Checkout</li>
+                        </ol>
+                    </nav>
+                    <p class="sx-eyebrow">Secure checkout</p>
+                    <h2 class="sx-pagehead__title sx-cap">checkout</h2>
+                    <ol class="sx-steps" aria-label="Checkout progress">
+                        <li class="is-done">Cart</li>
+                        <li class="is-current">Details</li>
+                        <li>Delivery</li>
+                        <li>Payment</li>
+                    </ol>
+                </div>
+            </section>
+            <section class="sx-checkout">
+                <div class="sx-wrap sx-cart__in">
+                    <div class="sx-steps-acc" id="accordion">
+                        <!-- STEP 1: CUSTOMER AND ADDRESS DETAILS -->
+                        <div class="sx-step is-open">
+                            <h4>
+                                <button class="sx-step__btn"
+                                        type="button"
+                                        data-bs-toggle="collapse"
+                                        data-bs-target="#collapse-payment-address"
+                                        aria-expanded="true"
+                                        aria-controls="collapse-payment-address">
+                                    <span class="sx-step__no">1</span>
+                                    Customer &amp; Delivery Details
+                                    <i class="fas fa-angle-down" aria-hidden="true"></i>
+                                </button>
+                            </h4>
+                            <div id="collapse-payment-address"
+                                 class="collapse show"
+                                 data-bs-parent="#accordion">
+                                <div class="sx-step__body">
+                                    <fieldset class="sx-fieldset">
+                                        <legend>Your Personal Details</legend>
+                                        <div class="sx-form-grid">
+                                            <div class="sx-field">
+                                                <label for="input-payment-firstname">First Name *</label>
+                                                <input class="sx-input"
+                                                       type="text"
+                                                       id="input-payment-firstname"
+                                                       name="firstname"
+                                                       autocomplete="given-name"
+                                                       required>
+                                            </div>
+                                            <div class="sx-field">
+                                                <label for="input-payment-lastname">Last Name *</label>
+                                                <input class="sx-input"
+                                                       type="text"
+                                                       id="input-payment-lastname"
+                                                       name="lastname"
+                                                       autocomplete="family-name"
+                                                       required>
+                                            </div>
+                                            <div class="sx-field">
+                                                <label for="input-payment-email">E-Mail *</label>
+                                                <input class="sx-input"
+                                                       type="email"
+                                                       id="input-payment-email"
+                                                       name="email"
+                                                       autocomplete="email"
+                                                       required>
+                                            </div>
+                                            <div class="sx-field">
+                                                <label for="input-payment-telephone">Phone Number *</label>
+                                                <input class="sx-input"
+                                                       type="tel"
+                                                       id="input-payment-telephone"
+                                                       name="telephone"
+                                                       autocomplete="tel"
+                                                       required>
+                                            </div>
+                                        </div>
+                                    </fieldset>
+                                    <fieldset class="sx-fieldset">
+                                        <legend>Delivery Address</legend>
+                                        <div class="sx-form-grid">
+                                            <div class="sx-field sx-field--full">
+                                                <label for="input-payment-address-1">Full Address *</label>
+                                                <input class="sx-input"
+                                                       type="text"
+                                                       id="input-payment-address-1"
+                                                       name="address_1"
+                                                       placeholder="House number, street, area"
+                                                       autocomplete="street-address"
+                                                       required>
+                                            </div>
+                                            <div class="sx-field">
+                                                <label for="input-payment-city">City *</label>
+                                                <input class="sx-input"
+                                                       type="text"
+                                                       id="input-payment-city"
+                                                       name="city"
+                                                       autocomplete="address-level2"
+                                                       required>
+                                            </div>
+                                            <div class="sx-field">
+                                                <label for="input-payment-zone">State *</label>
+                                                <input class="sx-input"
+                                                       type="text"
+                                                       id="input-payment-zone"
+                                                       name="zone_id"
+                                                       placeholder="e.g. Madhya Pradesh"
+                                                       autocomplete="address-level1"
+                                                       required>
+                                            </div>
+                                            <div class="sx-field">
+                                                <label for="input-payment-postcode">PIN Code *</label>
+                                                <input class="sx-input"
+                                                       type="text"
+                                                       id="input-payment-postcode"
+                                                       name="postcode"
+                                                       autocomplete="postal-code"
+                                                       required>
+                                            </div>
+                                            <div class="sx-field">
+                                                <label for="input-payment-country">Country *</label>
+                                                <select class="sx-input"
+                                                        id="input-payment-country"
+                                                        name="country_id"
+                                                        required>
+                                                    <option value="">Select Country</option>
+                                                    <option value="1" selected>India</option>
+                                                    <option value="2">United Kingdom</option>
+                                                    <option value="3">United States</option>
+                                                    <option value="4">Japan</option>
+                                                    <option value="5">Malaysia</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </fieldset>
+                                    <!-- Delivery and billing addresses are the same -->
+                                    <input type="hidden" name="shipping_address" value="1">
+                                    <label class="sx-check">
+                                        <input type="checkbox" name="agree" value="1" required>
+                                        <span>
+                                            I have read and agree to the
+                                            <a href="{% url 'faq' %}#privacy">Privacy Policy</a>
+                                        </span>
+                                    </label>
+                                    <div class="sx-step__foot">
+                                        <button type="button"
+                                                class="sx-btn"
+                                                id="button-register"
+                                                data-sx-next="#collapse-shipping-method">
+                                            Continue
+                                            <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- STEP 2: DELIVERY METHOD -->
+                        <div class="sx-step">
+                            <h4>
+                                <button class="sx-step__btn collapsed"
+                                        type="button"
+                                        data-bs-toggle="collapse"
+                                        data-bs-target="#collapse-shipping-method"
+                                        aria-expanded="false"
+                                        aria-controls="collapse-shipping-method">
+                                    <span class="sx-step__no">2</span>
+                                    Delivery Method
+                                    <i class="fas fa-angle-down" aria-hidden="true"></i>
+                                </button>
+                            </h4>
+                            <div id="collapse-shipping-method"
+                                 class="collapse"
+                                 data-bs-parent="#accordion">
+                                <div class="sx-step__body">
+                                    <p>Please select your preferred delivery method.</p>
+                                    <label class="sx-option">
+                                        <input type="radio" name="shipping_method" value="flat.flat" checked>
+                                        <span>
+                                            <strong>Flat Rate</strong>
+                                            Standard delivery, 3–5 working days
+                                        </span>
+                                        <b>Free</b>
+                                    </label>
+                                    <label class="sx-option">
+                                        <input type="radio" name="shipping_method" value="express.express">
+                                        <span>
+                                            <strong>Express</strong>
+                                            Next working day, order by 2pm
+                                        </span>
+                                        <b>₹750.00</b>
+                                    </label>
+                                    <div class="sx-step__foot">
+                                        <button type="button"
+                                                class="sx-btn"
+                                                id="button-shipping-method"
+                                                data-sx-next="#collapse-payment-method">
+                                            Continue
+                                            <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- STEP 3: PAYMENT METHOD -->
+                        <div class="sx-step">
+                            <h4>
+                                <button class="sx-step__btn collapsed"
+                                        type="button"
+                                        data-bs-toggle="collapse"
+                                        data-bs-target="#collapse-payment-method"
+                                        aria-expanded="false"
+                                        aria-controls="collapse-payment-method">
+                                    <span class="sx-step__no">3</span>
+                                    Payment Method
+                                    <i class="fas fa-angle-down" aria-hidden="true"></i>
+                                </button>
+                            </h4>
+                            <div id="collapse-payment-method"
+                                 class="collapse"
+                                 data-bs-parent="#accordion">
+                                <div class="sx-step__body">
+                                    <p>Select your preferred payment method.</p>
+                                    <label class="sx-option">
+                                        <input type="radio" name="payment_method" value="cod" checked>
+                                        <span>
+                                            <strong>Cash On Delivery</strong>
+                                            Pay the courier when your order arrives.
+                                        </span>
+                                        <i class="fas fa-money-bill-wave" aria-hidden="true"></i>
+                                    </label>
+                                    <label class="sx-check">
+                                        <input type="checkbox" name="terms_agree" value="1" required>
+                                        <span>
+                                            I have read and agree to the
+                                            <a href="{% url 'faq' %}#terms">Terms &amp; Conditions</a>
+                                        </span>
+                                    </label>
+                                    <div class="sx-step__foot">
+                                        <button type="button"
+                                                class="sx-btn"
+                                                id="button-payment-method"
+                                                data-sx-next="#collapse-checkout-confirm">
+                                            Continue
+                                            <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- STEP 4: CONFIRM ORDER -->
+                        <div class="sx-step">
+                            <h4>
+                                <button class="sx-step__btn collapsed"
+                                        type="button"
+                                        data-bs-toggle="collapse"
+                                        data-bs-target="#collapse-checkout-confirm"
+                                        aria-expanded="false"
+                                        aria-controls="collapse-checkout-confirm">
+                                    <span class="sx-step__no">4</span>
+                                    Confirm Order
+                                    <i class="fas fa-angle-down" aria-hidden="true"></i>
+                                </button>
+                            </h4>
+                            <div id="collapse-checkout-confirm"
+                                 class="collapse"
+                                 data-bs-parent="#accordion">
+                                <div class="sx-step__body">
+                                    <div class="sx-confirm">
+                                        <div class="sx-confirm__row sx-confirm__head" aria-hidden="true">
+                                            <span>Product Name</span>
+                                            <span>Model</span>
+                                            <span>Quantity</span>
+                                            <span>Unit Price</span>
+                                            <span>Total</span>
+                                        </div>
+                                        {% for item in cart %}
+                                            <div class="sx-confirm__row">
+                                                <span>{{ item.product.name }}</span>
+                                                <span>{{ item.product.id }}</span>
+                                                <span>{{ item.quantity }}</span>
+                                                <span>₹{{ item.price|floatformat:2 }}</span>
+                                                <span>₹{{ item.total_price|floatformat:2 }}</span>
+                                            </div>
+                                        {% endfor %}
+                                    </div>
+                                    <div class="sx-step__foot">
+                                        <button type="submit" class="sx-btn" id="button-confirm">
+                                            Confirm Order
+                                            <i class="fas fa-lock" aria-hidden="true"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- ORDER SUMMARY -->
+                    <aside class="sx-summary" aria-label="Order summary">
+                        <p class="sx-summary__title">
+                            Your order
+                            <a href="{% url 'cart' %}">Edit</a>
+                        </p>
+                        <ul class="sx-mini">
+                            {% for item in cart %}
+                                <li>
+                                    {% if item.product.image %}
+                                        <img src="{{ item.product.image.url }}"
+                                             alt="{{ item.product.name }}"
+                                             width="260"
+                                             height="280">
+                                    {% else %}
+                                        <img src="{% static 'images/img1.png' %}"
+                                             alt="{{ item.product.name }}"
+                                             width="260"
+                                             height="280">
+                                    {% endif %}
+                                    <span>
+                                        {{ item.product.name }}
+                                        <small>Qty {{ item.quantity }}</small>
+                                    </span>
+                                    <b>
+                                        ₹{{ item.total_price|floatformat:2 }}
+                                    </b>
+                                </li>
+                            {% endfor %}
+                        </ul>
+                        <dl class="sx-totals">
+                            <div>
+                                <dt>Sub-Total:</dt>
+                                <dd>
+                                    ₹{{ cart.get_total_price|floatformat:2 }}
+                                </dd>
+                            </div>
+                            <div>
+                                <dt>Shipping:</dt>
+                                <dd id="checkout-shipping-charge">
+                                    Free
+                                </dd>
+                            </div>
+                            <div class="sx-totals__grand">
+                                <dt>Total:</dt>
+                                <dd id="checkout-grand-total" data-subtotal="{{ cart.get_total_price }}">
+                                    ₹{{ cart.get_total_price|floatformat:2 }}
+                                </dd>
+                            </div>
+                        </dl>
+                        <p class="sx-summary__free">
+                            <i class="fas fa-lock" aria-hidden="true"></i>
+                            Secure checkout — your details are encrypted.
+                        </p>
+                    </aside>
+                </div>
+            </section>
+        </form>
+    {% else %}
+        <section class="sx-checkout">
+            <div class="sx-wrap sx-cart__in">
+                <div class="sx-next">
+                    <h2>Your shopping bag is empty</h2>
+                    <p>You haven't added any products to your shopping cart yet.</p>
+                    <a href="{% url 'product' %}" class="sx-btn">Continue Shopping</a>
+                </div>
+            </div>
+        </section>
+    {% endif %}
+    <!-- SHIPPING PRICE CALCULATION -->
+    <script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    const shippingOptions = document.querySelectorAll(
+        'input[name="shipping_method"]'
+    );
+
+    const shippingDisplay = document.getElementById(
+        'checkout-shipping-charge'
+    );
+
+    const totalDisplay = document.getElementById(
+        'checkout-grand-total'
+    );
+
+    if (!shippingOptions.length || !shippingDisplay || !totalDisplay) {
+        return;
+    }
+
+    const subtotal = parseFloat(totalDisplay.dataset.subtotal);
+
+    function updateShipping() {
+
+        const selectedOption = document.querySelector(
+            'input[name="shipping_method"]:checked'
+        );
+
+        let shippingCharge = 0;
+
+        if (selectedOption && selectedOption.value === 'express.express') {
+            shippingCharge = 750;
+        }
+
+        const grandTotal = subtotal + shippingCharge;
+
+        shippingDisplay.textContent = shippingCharge === 0
+            ? 'Free'
+            : '₹' + shippingCharge.toFixed(2);
+
+        totalDisplay.textContent = '₹' + grandTotal.toFixed(2);
+    }
+
+    shippingOptions.forEach(function (option) {
+        option.addEventListener('change', updateShipping);
+    });
+
+    updateShipping();
+
+});
+    </script>
+{% endblock %}

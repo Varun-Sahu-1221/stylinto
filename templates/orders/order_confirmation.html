@@ -1,0 +1,155 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+    <section class="sx-thanks">
+        <div class="sx-wrap sx-thanks__in">
+            <span class="sx-thanks__badge" aria-hidden="true">
+                <i class="fas fa-check"></i>
+            </span>
+            <p class="sx-eyebrow">Order #{{ order.id }}</p>
+            <h1>Thank you, {{ order.first_name }} — your order is confirmed.</h1>
+            <p class="sx-thanks__lead">
+                We've received your order confirmation for
+                <b>{{ order.email }}</b>.
+                We'll send another update when your parcel is on its way.
+            </p>
+            <ol class="sx-track" aria-label="Order progress">
+                <!-- Order placed -->
+                <li class="is-done">
+                    <i class="fas fa-check" aria-hidden="true"></i>
+                    <span>
+                        Order placed
+                        <small>{{ order.created_at|date:"M d, Y" }}</small>
+                    </span>
+                </li>
+                <!-- Packing -->
+                <li class="{% if order.status == 'pending' or order.status == 'processing' %}is-current{% elif order.status == 'shipped' or order.status == 'delivered' %}is-done{% endif %}">
+                    <i class="fas fa-box-open" aria-hidden="true"></i>
+                    <span>
+                        Packing
+                        <small>
+                            {% if order.status == "pending" %}
+                                Awaiting processing
+                            {% elif order.status == "processing" %}
+                                Order being packed
+                            {% else %}
+                                Packing completed
+                            {% endif %}
+                        </small>
+                    </span>
+                </li>
+                <!-- Shipped -->
+                <li class="{% if order.status == 'shipped' %}is-current{% elif order.status == 'delivered' %}is-done{% endif %}">
+                    <i class="fas fa-truck-fast" aria-hidden="true"></i>
+                    <span>
+                        Shipped
+                        <small>
+                            {% if order.status == "shipped" %}
+                                Your order is on its way
+                            {% elif order.status == "delivered" %}
+                                Shipment completed
+                            {% else %}
+                                Awaiting dispatch
+                            {% endif %}
+                        </small>
+                    </span>
+                </li>
+                <!-- Delivered -->
+                <li class="{% if order.status == 'delivered' %}is-done{% endif %}">
+                    <i class="fas fa-house" aria-hidden="true"></i>
+                    <span>
+                        Delivered
+                        <small>
+                            {% if order.status == "delivered" %}
+                                Order successfully delivered
+                            {% else %}
+                                Awaiting delivery
+                            {% endif %}
+                        </small>
+                    </span>
+                </li>
+            </ol>
+        </div>
+    </section>
+    <section class="sx-section sx-section--tight">
+        <div class="sx-wrap sx-cart__in">
+            <div class="sx-thanks__grid">
+                <div class="sx-panel">
+                    <h2>Delivery</h2>
+                    <p>
+                        <b>{{ order.first_name }} {{ order.last_name }}</b>
+                        <br>
+                        {{ order.shipping_address }}
+                        <br>
+                        {{ order.shipping_city }},
+                        {{ order.shipping_state }}
+                        {{ order.shipping_postcode }}
+                        <br>
+                        {{ order.shipping_country }}
+                    </p>
+                    <p class="sx-muted">{{ shipping_method_name }}</p>
+                </div>
+                <div class="sx-panel">
+                    <h2>Payment</h2>
+                    <p>
+                        <b>Cash On Delivery</b>
+                        <br>
+                        Pay the courier when your order arrives.
+                    </p>
+                    <p class="sx-muted">
+                        Billing address:
+                        {{ order.address }}, {{ order.city }},
+                        {{ order.state }} {{ order.postcode }},
+                        {{ order.country }}
+                    </p>
+                </div>
+                <div class="sx-thanks__cta">
+                    <a class="sx-btn" href="{% url 'product' %}">
+                        Continue shopping
+                        <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                    </a>
+                </div>
+            </div>
+            <aside class="sx-summary" aria-label="Order summary">
+                <p class="sx-summary__title">Order summary</p>
+                <ul class="sx-mini">
+                    {% for item in order.items.all %}
+                        <li>
+                            {% if item.product and item.product.image %}
+                                <img src="{{ item.product.image.url }}"
+                                     alt="{{ item.product_name }}"
+                                     width="260"
+                                     height="280">
+                            {% endif %}
+                            <span>
+                                {{ item.product_name }}
+                                <small>Qty {{ item.quantity }}</small>
+                            </span>
+                            <b>₹{{ item.get_total_price|floatformat:2 }}</b>
+                        </li>
+                    {% endfor %}
+                </ul>
+                <dl class="sx-totals">
+                    <div>
+                        <dt>Sub-Total:</dt>
+                        <dd>
+                            ₹{{ subtotal|floatformat:2 }}
+                        </dd>
+                    </div>
+                    <div>
+                        <dt>Shipping:</dt>
+                        <dd>
+                            ₹{{ shipping_charge|floatformat:2 }}
+                        </dd>
+                    </div>
+                    <div class="sx-totals__grand">
+                        <dt>Total:</dt>
+                        <dd>
+                            ₹{{ order.total_amount|floatformat:2 }}
+                        </dd>
+                    </div>
+                </dl>
+            </aside>
+        </div>
+    </section>
+{% endblock %}

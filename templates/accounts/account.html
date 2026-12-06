@@ -1,0 +1,208 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}My Account | StylInto{% endblock %}
+{% block meta_description %}Your StylInto account — orders, addresses and details.{% endblock %}
+{% block content %}
+    <section class="sx-pagehead">
+        <div class="sx-wrap">
+            <nav aria-label="Breadcrumb">
+                <ol class="sx-crumbs">
+                    <li><a href="{% url 'home' %}">Home</a></li>
+                    <li aria-current="page">My Account</li>
+                </ol>
+            </nav>
+            <p class="sx-eyebrow">Hello, {{ request.user.first_name|default:request.user.username }}</p>
+            <h1 class="sx-pagehead__title">My account</h1>
+            <p class="sx-pagehead__lead">
+                Not {{ request.user.first_name|default:request.user.username }}?
+                <form method="post" action="{% url 'logout' %}" style="display: inline;">
+                    {% csrf_token %}
+                    <button type="submit" class="sx-account-signout">
+                        <i class="fas fa-arrow-right-from-bracket" aria-hidden="true"></i>
+                        <span>Sign out</span>
+                    </button>
+                </form>
+            </p>
+        </div>
+    </section>
+    <section class="sx-account">
+        <div class="sx-wrap sx-account__in">
+            <nav class="sx-account__nav" aria-label="Account">
+                <a href="#dashboard" class="is-current" aria-current="true">
+                    <i class="fas fa-gauge" aria-hidden="true"></i> Dashboard
+                </a>
+                <a href="#orders">
+                    <i class="fas fa-box" aria-hidden="true"></i> Order History
+                </a>
+                <a href="#addresses">
+                    <i class="fas fa-location-dot" aria-hidden="true"></i> Addresses
+                </a>
+                <a href="{% url 'wishlist' %}">
+                    <i class="fa-regular fa-heart" aria-hidden="true"></i> Wish List
+                </a>
+                <a href="#details">
+                    <i class="fa-regular fa-user" aria-hidden="true"></i> Account Details
+                </a>
+                <form method="post" action="{% url 'logout' %}">
+                    {% csrf_token %}
+                    <button type="submit" class="sx-account-logout">
+                        <i class="fas fa-arrow-right-from-bracket" aria-hidden="true"></i>
+                        <span>Logout</span>
+                    </button>
+                </form>
+            </nav>
+            <div class="sx-account__main">
+                <div class="sx-stats" id="dashboard">
+                    <div class="sx-stat">
+                        <p class="sx-stat__num">{{ orders|length }}</p>
+                        <p>Orders</p>
+                    </div>
+                    <div class="sx-stat">
+                        <p class="sx-stat__num" id="account-wishlist-count">{{ wishlist_count }}</p>
+                        <p>Wishlist items</p>
+                    </div>
+                    <div class="sx-stat">
+                        <p class="sx-stat__num">600</p>
+                        <p>Reward points</p>
+                    </div>
+                    <div class="sx-stat sx-stat--accent">
+                        <p class="sx-stat__num">10%</p>
+                        <p>Member discount</p>
+                    </div>
+                </div>
+                <div class="sx-panel" id="orders">
+                    <h2>Order History</h2>
+                    <div class="sx-orders" role="table" aria-label="Your orders">
+                        <div class="sx-orders__row sx-orders__head" role="row">
+                            <span role="columnheader">Order</span>
+                            <span role="columnheader">Date</span>
+                            <span role="columnheader">Status</span>
+                            <span role="columnheader">Total</span>
+                            <span role="columnheader">
+                                <span class="visually-hidden">Action</span>
+                            </span>
+                        </div>
+                        {% for order in orders %}
+                            <div class="sx-orders__row" role="row">
+                                <span role="cell">
+                                    <b>#ST-{{ order.id }}</b>
+                                </span>
+                                <span role="cell">{{ order.created_at|date:"d M Y" }}</span>
+                                <span role="cell">
+                                    {% if order.status == "delivered" %}
+                                        <em class="sx-status sx-status--ok">Delivered</em>
+                                    {% elif order.status == "cancelled" %}
+                                        <em class="sx-status sx-status--muted">Cancelled</em>
+                                    {% else %}
+                                        <em class="sx-status sx-status--muted">{{ order.get_status_display }}</em>
+                                    {% endif %}
+                                </span>
+                                <span role="cell">₹{{ order.total_amount }}</span>
+                                <span role="cell">
+                                    <a href="{% url 'order_confirmation' order.id %}" class="sx-link">View</a>
+                                </span>
+                            </div>
+                        {% empty %}
+                            <p>No orders to display yet.</p>
+                        {% endfor %}
+                    </div>
+                </div>
+                <div class="sx-panel" id="addresses">
+                    <h2>Addresses</h2>
+                    <div class="sx-addr-grid">
+                        <div class="sx-addr">
+                            <p class="sx-addr__tag">Default delivery</p>
+                            <p>No delivery address saved yet.</p>
+                            <a class="sx-link" href="#details">Edit</a>
+                        </div>
+                        <div class="sx-addr">
+                            <p class="sx-addr__tag">Billing</p>
+                            <p>No billing address saved yet.</p>
+                            <a class="sx-link" href="#details">Edit</a>
+                        </div>
+                        <a class="sx-addr sx-addr--add" href="#details">
+                            <i class="fas fa-plus" aria-hidden="true"></i>
+                            Add a new address
+                        </a>
+                    </div>
+                </div>
+                <div class="sx-panel" id="details">
+                    <h2>Account Details</h2>
+                    <form class="sx-form" data-sx-form novalidate>
+                        <div class="sx-form-grid">
+                            <div class="sx-field">
+                                <label for="acc-first">
+                                    First Name <span class="sx-req" aria-hidden="true">*</span>
+                                </label>
+                                <input class="sx-input"
+                                       type="text"
+                                       id="acc-first"
+                                       name="firstname"
+                                       autocomplete="given-name"
+                                       value="{{ request.user.first_name }}"
+                                       required>
+                            </div>
+                            <div class="sx-field">
+                                <label for="acc-last">
+                                    Last Name <span class="sx-req" aria-hidden="true">*</span>
+                                </label>
+                                <input class="sx-input"
+                                       type="text"
+                                       id="acc-last"
+                                       name="lastname"
+                                       autocomplete="family-name"
+                                       value="{{ request.user.last_name }}"
+                                       required>
+                            </div>
+                            <div class="sx-field">
+                                <label for="acc-email">
+                                    E-Mail <span class="sx-req" aria-hidden="true">*</span>
+                                </label>
+                                <input class="sx-input"
+                                       type="email"
+                                       id="acc-email"
+                                       name="email"
+                                       autocomplete="email"
+                                       value="{{ request.user.email }}"
+                                       required>
+                            </div>
+                            <div class="sx-field">
+                                <label for="acc-tel">Telephone</label>
+                                <input class="sx-input"
+                                       type="tel"
+                                       id="acc-tel"
+                                       name="telephone"
+                                       autocomplete="tel">
+                            </div>
+                            <div class="sx-field">
+                                <label for="acc-pass">New Password</label>
+                                <input class="sx-input"
+                                       type="password"
+                                       id="acc-pass"
+                                       name="password"
+                                       autocomplete="new-password">
+                                <small class="sx-hint">Leave blank to keep your current password.</small>
+                            </div>
+                            <div class="sx-field">
+                                <label for="acc-confirm">Password Confirm</label>
+                                <input class="sx-input"
+                                       type="password"
+                                       id="acc-confirm"
+                                       name="confirm"
+                                       autocomplete="new-password">
+                            </div>
+                        </div>
+                        <button type="submit" class="sx-btn">Save changes</button>
+                        <p class="sx-form-note sx-form-note--ok"
+                           role="status"
+                           tabindex="-1"
+                           hidden>
+                            <i class="fas fa-circle-check" aria-hidden="true"></i>
+                            Your details have been saved.
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}

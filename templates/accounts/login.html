@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% block title %}Login | StylInto{% endblock %}
+{% block content %}
+    <section class="sx-pagehead sx-pagehead--center">
+        <div class="sx-wrap">
+            <nav aria-label="Breadcrumb">
+                <ol class="sx-crumbs">
+                    <li><a href="{% url 'home' %}">Home</a></li>
+                    <li><a href="{% url 'account' %}">Account</a></li>
+                    <li aria-current="page">Login</li>
+                </ol>
+            </nav>
+            <p class="sx-eyebrow">Welcome back</p>
+            <p class="sx-pagehead__title">Sign in or create an account</p>
+        </div>
+    </section>
+    <section class="sx-auth">
+        <div class="sx-wrap sx-auth__grid">
+            <!-- New Customer -->
+            <div class="sx-auth__card sx-auth__card--ink">
+                <h3>New Customer</h3>
+                <p><strong>Register Account</strong></p>
+                <p>
+                    Create a Stylinto account in under a minute.
+                    It is free, and it makes every order after the first one quicker.
+                </p>
+                <ul class="sx-ticks">
+                    <li>Check out faster with saved addresses</li>
+                    <li>Track orders and returns in one place</li>
+                    <li>Save favourites to your wishlist</li>
+                    <li>Early access to new drops and sales</li>
+                </ul>
+                <a class="sx-btn sx-btn--light" href="{% url 'register' %}">
+                    Continue
+                    <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                </a>
+            </div>
+            <!-- Returning Customer -->
+            <div class="sx-auth__card">
+                <h3>Returning Customer</h3>
+                <p><strong>I am a returning customer</strong></p>
+                {% if messages %}
+                    {% for message in messages %}
+                        <p class="sx-form-note" role="alert">{{ message }}</p>
+                    {% endfor %}
+                {% endif %}
+                <form method="post" class="sx-form">
+                    {% csrf_token %}
+                    <input type="hidden" name="next" value="{{ next }}">
+                    <div class="sx-field sx-field--full">
+                        <label for="input-email">
+                            E-Mail Address
+                            <span class="sx-req" aria-hidden="true">*</span>
+                        </label>
+                        <input class="sx-input"
+                               type="email"
+                               id="input-email"
+                               name="email"
+                               placeholder="you@example.com"
+                               autocomplete="email"
+                               value="{{ request.POST.email|default:'' }}"
+                               required>
+                    </div>
+                    <div class="sx-field sx-field--full">
+                        <label for="input-password">
+                            Password
+                            <span class="sx-req" aria-hidden="true">*</span>
+                        </label>
+                        <div class="sx-pass">
+                            <input class="sx-input"
+                                   type="password"
+                                   id="input-password"
+                                   name="password"
+                                   placeholder="Password"
+                                   autocomplete="current-password"
+                                   required>
+                            <button type="button"
+                                    class="sx-pass__eye"
+                                    data-sx-eye
+                                    aria-label="Show password">
+                                <i class="fa-regular fa-eye" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="sx-form__row">
+                        <label class="sx-check">
+                            <input type="checkbox" name="remember" value="1">
+                            <span>Keep me signed in</span>
+                        </label>
+                        <a href="{% url 'contact' %}">Forgot Password?</a>
+                    </div>
+                    <button type="submit" class="sx-btn sx-btn--block">Login</button>
+                </form>
+            </div>
+        </div>
+    </section>
+{% endblock %}

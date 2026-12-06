@@ -1,0 +1,200 @@
+{% extends "base.html" %}
+{% block title %}Help & FAQ | StylInto{% endblock %}
+{% block content %}
+    <section class="sx-pagehead">
+        <div class="sx-wrap">
+            <nav aria-label="Breadcrumb">
+                <ol class="sx-crumbs">
+                    <li><a href="{% url 'home' %}">Home</a></li>
+                    <li aria-current="page">Help &amp; FAQ</li>
+                </ol>
+            </nav>
+            <p class="sx-eyebrow">Help centre</p>
+            <h1 class="sx-pagehead__title">Help &amp; FAQ</h1>
+            <p class="sx-pagehead__lead">
+                Answers to the questions we hear most. Can't find yours?
+                Our team is a message away.
+            </p>
+            <ul class="sx-chips">
+                <li><a href="#shipping">Delivery Information</a></li>
+                <li><a href="#returns">Returns</a></li>
+                <li><a href="#sizing">Sizing &amp; Products</a></li>
+                <li><a href="#privacy">Privacy Policy</a></li>
+                <li><a href="#terms">Terms &amp; Conditions</a></li>
+                <li><a href="#sitemap">Site Map</a></li>
+            </ul>
+        </div>
+    </section>
+    <section class="sx-section sx-section--tight">
+        <div class="sx-wrap sx-faq">
+            <div class="sx-faq__group" id="shipping">
+                <h2>Delivery Information</h2>
+                <details class="sx-qa">
+                    <summary>
+                        How much does delivery cost?
+                        <i class="fas fa-plus" aria-hidden="true"></i>
+                    </summary>
+                    <div class="sx-qa__a">
+                        <p>Standard delivery is free on orders over ₹75 and ₹5 below that. Express next-day delivery is ₹9 when you order before 2pm.</p>
+                    </div>
+                </details>
+                <details class="sx-qa">
+                    <summary>
+                        How long will my order take?
+                        <i class="fas fa-plus" aria-hidden="true"></i>
+                    </summary>
+                    <div class="sx-qa__a">
+                        <p>Standard delivery takes 3–5 working days. International orders take 5–10 working days depending on the destination.</p>
+                    </div>
+                </details>
+                <details class="sx-qa">
+                    <summary>
+                        Can I track my parcel?
+                        <i class="fas fa-plus" aria-hidden="true"></i>
+                    </summary>
+                    <div class="sx-qa__a">
+                        <p>Yes — we email a tracking link the moment your order leaves our warehouse, and you can follow it from <a href="{% url 'account' %}#orders">your account</a>.</p>
+                    </div>
+                </details>
+            </div>
+            <div class="sx-faq__group" id="returns">
+                <h2>Returns</h2>
+                <details class="sx-qa">
+                    <summary>
+                        What is your returns policy?
+                        <i class="fas fa-plus" aria-hidden="true"></i>
+                    </summary>
+                    <div class="sx-qa__a">
+                        <p>You have 30 days from delivery to return anything unworn with its tags on. Returns are free within the U.S.A, U.K and India.</p>
+                    </div>
+                </details>
+                <details class="sx-qa">
+                    <summary>
+                        How do I start a return?
+                        <i class="fas fa-plus" aria-hidden="true"></i>
+                    </summary>
+                    <div class="sx-qa__a">
+                        <p>Go to <a href="{% url 'account' %}#orders">Order History</a>, choose the items and print the prepaid label — or book a free collection from your door.</p>
+                    </div>
+                </details>
+                <details class="sx-qa">
+                    <summary>
+                        When will I get my refund?
+                        <i class="fas fa-plus" aria-hidden="true"></i>
+                    </summary>
+                    <div class="sx-qa__a">
+                        <p>Within five working days of the parcel reaching us, to the original payment method.</p>
+                    </div>
+                </details>
+            </div>
+            <div class="sx-faq__group" id="sizing">
+                <h2>Sizing &amp; Products</h2>
+                <details class="sx-qa">
+                    <summary>
+                        How do I find my size?
+                        <i class="fas fa-plus" aria-hidden="true"></i>
+                    </summary>
+                    <div class="sx-qa__a">
+                        <p>Every product lists its fit, and our <a href="{% url 'size_guide' %}">size guide</a> shows exact measurements for women, men and children.</p>
+                    </div>
+                </details>
+                <details class="sx-qa">
+                    <summary>
+                        How should I care for knitwear?
+                        <i class="fas fa-plus" aria-hidden="true"></i>
+                    </summary>
+                    <div class="sx-qa__a">
+                        <p>Wash at 30° inside out, and dry flat. Most of our knits are garment-dyed, so they won't shrink or fade quickly.</p>
+                    </div>
+                </details>
+            </div>
+            <div class="sx-faq__group" id="privacy">
+                <h2>Privacy Policy</h2>
+                <details class="sx-qa">
+                    <summary>
+                        What data do you keep?
+                        <i class="fas fa-plus" aria-hidden="true"></i>
+                    </summary>
+                    <div class="sx-qa__a">
+                        <p>Only what we need to deliver your order and run your account: your name, contact details, addresses and order history. We never sell your data.</p>
+                    </div>
+                </details>
+                <details class="sx-qa">
+                    <summary>
+                        How do I delete my account?
+                        <i class="fas fa-plus" aria-hidden="true"></i>
+                    </summary>
+                    <div class="sx-qa__a">
+                        <p>Email <a href="mailto:shop@stylinto.com">shop@stylinto.com</a> from the address on your account and we'll remove your data within 30 days.</p>
+                    </div>
+                </details>
+            </div>
+            <div class="sx-faq__group" id="terms">
+                <h2>Terms &amp; Conditions</h2>
+                <details class="sx-qa">
+                    <summary>
+                        Prices and payment
+                        <i class="fas fa-plus" aria-hidden="true"></i>
+                    </summary>
+                    <div class="sx-qa__a">
+                        <p>Prices include VAT where it applies. We accept Visa, Mastercard, PayPal, Apple Pay and cash on delivery in selected regions.</p>
+                    </div>
+                </details>
+                <details class="sx-qa">
+                    <summary>
+                        Pre-orders
+                        <i class="fas fa-plus" aria-hidden="true"></i>
+                    </summary>
+                    <div class="sx-qa__a">
+                        <p>Pre-order items are charged when they ship. You can cancel a pre-order at any time before then at no cost.</p>
+                    </div>
+                </details>
+            </div>
+            <div class="sx-faq__group" id="sitemap">
+                <h2>Site Map</h2>
+                <div class="sx-sitemap">
+                    <div>
+                        <p class="sx-sitemap__title">Shop</p>
+                        <ul>
+                            <li><a href="{% url 'home' %}">Home</a></li>
+                            <li><a href="{% url 'product' %}">All products</a></li>
+                            <li><a href="{% url 'product' %}">Products — list view</a></li>
+                            <li><a href="{% url 'product' %}">Product details</a></li>
+                            <li><a href="{% url 'size_guide' %}">Size guide</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <p class="sx-sitemap__title">Your order</p>
+                        <ul>
+                            <li><a href="{% url 'cart' %}">Shopping cart</a></li>
+                            <li><a href="{% url 'checkout' %}">Checkout</a></li>
+                            <li><a href="{% url 'wishlist' %}">Wishlist</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <p class="sx-sitemap__title">Account</p>
+                        <ul>
+                            <li><a href="{% url 'login' %}">Login</a></li>
+                            <li><a href="{% url 'register' %}">Register</a></li>
+                            <li><a href="{% url 'login' %}">Forgot password</a></li>
+                            <li><a href="{% url 'account' %}">My account</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <p class="sx-sitemap__title">Company</p>
+                        <ul>
+                            <li><a href="{% url 'about' %}">About us</a></li>
+                            <li><a href="{% url 'contact' %}">Contact us</a></li>
+                            <li><a href="{% url 'faq' %}">Help &amp; FAQ</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <aside class="sx-faq__help">
+                <p class="sx-faq__help-title">Still need help?</p>
+                <p>Talk to a real person — we reply within one working day.</p>
+                <a class="sx-btn sx-btn--light" href="{% url 'contact' %}">Contact us</a>
+            </aside>
+        </div>
+    </section>
+{% endblock %}

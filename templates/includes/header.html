@@ -1,0 +1,163 @@
+{% load static %}
+<a class="visually-hidden-focusable sx-skip" href="#sx-main">Skip to content</a>
+<div class="sx-topbar">
+    <div class="sx-wrap sx-topbar__in">
+        <div class="sx-topbar__left">
+            <a class="sx-topbar__phone" href="tel:+12025550100">
+                <i class="fas fa-phone" aria-hidden="true"></i> +91-123-456-789
+            </a>
+            <ul class="sx-social sx-social--top">
+                <li>
+                    <a class="tv-nohref" aria-label="Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+                </li>
+                <li>
+                    <a class="tv-nohref"
+                       aria-label="X (Twitter)"><i class="fab fa-x-twitter"
+                                                   aria-hidden="true"></i></a>
+                </li>
+                <li>
+                    <a class="tv-nohref" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+                </li>
+                <li>
+                    <a class="tv-nohref" aria-label="LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
+                </li>
+            </ul>
+        </div>
+        <p class="sx-topbar__msg">Free shipping on orders &nbsp;·&nbsp; 30-day easy returns</p>
+        <div class="sx-topbar__right">
+            <div class="sx-pick">
+                <span class="sx-pick__btn">English</span>
+            </div>
+            <div class="sx-pick">
+                <span class="sx-pick__btn">Rupees</span>
+            </div>
+        </div>
+    </div>
+</div>
+<header class="sx-header sticky-top" id="sx-header">
+    <div class="sx-wrap sx-header__in">
+        <button type="button"
+                class="navbar-toggler sx-burger"
+                data-bs-toggle="collapse"
+                data-bs-target="#myNavbar"
+                aria-controls="myNavbar"
+                aria-expanded="false"
+                aria-label="Toggle navigation">
+            <span></span><span></span><span></span>
+        </button>
+        <nav class="sx-nav" aria-label="Main">
+            <div class="collapse navbar-collapse sx-nav__panel" id="myNavbar">
+                <form class="sx-search sx-search--panel"
+                      role="search"
+                      action="{% url 'product' %}">
+                    <label class="visually-hidden" for="sx-search-m">Search</label>
+                    <input type="search"
+                           id="sx-search-m"
+                           name="search"
+                           placeholder="Search dresses, denim, knits…">
+                    <button type="submit" aria-label="Search">
+                        <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
+                    </button>
+                </form>
+                <ul class="navbar-nav sx-nav__list">
+                    <li class="nav-item dropdown sx-cat">
+                        <button type="button"
+                                class="nav-link sx-cat__btn"
+                                data-bs-toggle="dropdown"
+                                data-bs-auto-close="outside"
+                                data-bs-display="static"
+                                aria-expanded="false">
+                            <i class="fas fa-bars-staggered" aria-hidden="true"></i> Category
+                        </button>
+                        <div class="dropdown-menu sx-mega mega-menu">
+                            <div class="box-category sx-mega__list">
+                                <p class="sx-eyebrow">Shop by category</p>
+                                <ul class="menu">
+                                    {% for category in available_categories %}
+                                        <li>
+                                            <a href="{% url 'product' %}?category={{ category.slug }}">
+                                                {{ category.name }}
+                                            </a>
+                                        </li>
+                                    {% empty %}
+                                        <li><span>No categories available</span></li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                            <a class="sx-mega__promo" href="{% url 'product' %}">
+                                <img src="{% static 'images/fashion1.jpg' %}"
+                                     alt="Red belted dress from the new season edit"
+                                     loading="lazy">
+                                <span><em>The new season edit</em> Shop now <i class="fas fa-arrow-right"
+                                                                               aria-hidden="true"></i></span>
+                            </a>
+                        </div>
+                    </li>
+                    <li class="{% if request.resolver_match.url_name == 'home' %}active{% endif %} nav-item">
+                        <a class="nav-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}"
+                           href="{% url 'home' %}"
+                           {% if request.resolver_match.url_name == 'home' %}aria-current="page"{% endif %}>Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.resolver_match.url_name == 'about' %}active{% endif %}"
+                           href="{% url 'about' %}">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.resolver_match.url_name == 'checkout' %}active{% endif %}"
+                           href="{% url 'checkout' %}">Checkout</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle {% if request.resolver_match.url_name == 'account' or request.resolver_match.url_name == 'login' or request.resolver_match.url_name == 'register' or request.resolver_match.url_name == 'wishlist' %}active{% endif %}"
+                           href="#"
+                           role="button"
+                           data-bs-toggle="dropdown"
+                           data-bs-display="static"
+                           aria-expanded="false">My Account</a>
+                        <ul class="dropdown-menu sx-menu">
+                            <li><a class="dropdown-item" href="{% url 'login' %}">Login</a></li>
+                            <li><a class="dropdown-item" href="{% url 'register' %}">Register</a></li>
+                            <li><a class="dropdown-item" href="{% url 'account' %}">Dashboard</a></li>
+                            <li><a class="dropdown-item" href="{% url 'wishlist' %}">Wishlist</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.resolver_match.url_name == 'contact' %}active{% endif %}"
+                           href="{% url 'contact' %}">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+        <a class="sx-logo" href="{% url 'home' %}" aria-label="Stylinto home">
+            Stylinto<span aria-hidden="true">.</span>
+        </a>
+        <div class="sx-actions">
+            <form class="sx-search sx-search--bar"
+                  role="search"
+                  action="{% url 'product' %}">
+                <label class="visually-hidden" for="sx-search">Search</label>
+                <input type="search" id="sx-search" name="search" placeholder="Search">
+                <button type="submit" aria-label="Search">
+                    <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
+                </button>
+            </form>
+            <a class="sx-icon sx-icon--account"
+               href="{% url 'login' %}"
+               aria-label="My account">
+                <i class="fa-regular fa-user" aria-hidden="true"></i>
+            </a>
+            <a class="sx-icon sx-icon--cart"
+               href="{% url 'wishlist' %}"
+               aria-label="Wishlist, 0 items"
+               id="navbar-wishlist">
+                <i class="fa-regular fa-heart" aria-hidden="true"></i>
+                <span class="sx-badge" id="wishlist-count">0</span>
+            </a>
+            <a class="sx-icon sx-icon--cart"
+               href="{% url 'cart' %}"
+               aria-label="Cart, {{ cart_item_count }} items">
+                <i class="fas fa-bag-shopping" aria-hidden="true"></i>
+                <span class="sx-badge">{{ cart_item_count }}</span>
+            </a>
+        </div>
+    </div>
+</header>

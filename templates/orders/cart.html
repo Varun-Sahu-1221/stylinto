@@ -1,0 +1,214 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Shopping Cart | StylInto{% endblock %}
+{% block content %}
+    <section class="sx-pagehead">
+        <div class="sx-wrap">
+            <nav aria-label="Breadcrumb">
+                <ol class="sx-crumbs">
+                    <li><a href="{% url 'home' %}">Home</a></li>
+                    <li aria-current="page">Shopping cart</li>
+                </ol>
+            </nav>
+            <p class="sx-eyebrow">Your bag</p>
+            <h1 class="sx-pagehead__title">
+                Shopping Cart
+                <span class="sx-pagehead__meta">({{ cart|length }} items)</span>
+            </h1>
+            <ol class="sx-steps" aria-label="Checkout progress">
+                <li class="is-current">Cart</li>
+                <li>Details</li>
+                <li>Delivery</li>
+                <li>Payment</li>
+            </ol>
+        </div>
+    </section>
+    <section class="sx-cart">
+        <div class="sx-wrap sx-cart__in">
+            {% if cart %}
+                <div class="sx-cart__main">
+                    <div class="sx-cart__items" aria-label="Items in your cart">
+                        <div class="sx-cart__labels" aria-hidden="true">
+                            <span>Product</span>
+                            <span>Quantity</span>
+                            <span>Unit Price</span>
+                            <span>Total</span>
+                        </div>
+                        {% for item in cart %}
+                            <article class="sx-line">
+                                <a class="sx-line__img"
+                                   href="{% url 'product_detail' item.product.slug %}"
+                                   tabindex="-1"
+                                   aria-hidden="true">
+                                    {% if item.product.image %}
+                                        <img src="{{ item.product.image.url }}"
+                                             alt="{{ item.product.name }}"
+                                             width="260"
+                                             height="280"
+                                             loading="lazy">
+                                    {% else %}
+                                        <img src="{% static 'images/img1.png' %}"
+                                             alt="{{ item.product.name }}"
+                                             width="260"
+                                             height="280"
+                                             loading="lazy">
+                                    {% endif %}
+                                </a>
+                                <div class="sx-line__info">
+                                    <p class="sx-line__name">
+                                        <a href="{% url 'product_detail' item.product.slug %}">
+                                            {{ item.product.name }}
+                                        </a>
+                                    </p>
+                                    <p class="sx-line__meta">Model: Product {{ item.product.id }}</p>
+                                </div>
+                                <div class="sx-line__qty">
+                                    <div class="sx-qty">
+                                        <label class="visually-hidden" for="cart-qty-{{ item.product.id }}">
+                                            Quantity
+                                        </label>
+                                        <input type="number"
+                                               id="cart-qty-{{ item.product.id }}"
+                                               value="{{ item.quantity }}"
+                                               min="1"
+                                               max="{{ item.product.stock }}"
+                                               readonly>
+                                    </div>
+                                    <form method="post" action="{% url 'remove_from_cart' item.product.id %}">
+                                        {% csrf_token %}
+                                        <button type="submit"
+                                                class="sx-line__btn"
+                                                aria-label="Remove {{ item.product.name }}">
+                                            <i class="fas fa-xmark" aria-hidden="true"></i>
+                                        </button>
+                                    </form>
+                                </div>
+                                <p class="sx-line__unit">
+                                    <span class="sx-line__lbl">Unit Price</span>
+                                    ₹{{ item.price|floatformat:2 }}
+                                </p>
+                                <p class="sx-line__total">
+                                    <span class="sx-line__lbl">Total</span>
+                                    ₹{{ item.total_price|floatformat:2 }}
+                                </p>
+                            </article>
+                        {% endfor %}
+                    </div>
+                    <div class="sx-next">
+                        <h2>What would you like to do next?</h2>
+                        <p>
+                            Choose if you have a discount code or reward points
+                            you want to use or would like to estimate your delivery cost.
+                        </p>
+                        <div class="sx-acc" id="accordion">
+                            <div class="sx-acc__item">
+                                <h4>
+                                    <button class="sx-acc__btn collapsed"
+                                            type="button"
+                                            data-bs-toggle="collapse"
+                                            data-bs-target="#collapse-coupon"
+                                            aria-expanded="false"
+                                            aria-controls="collapse-coupon">
+                                        Use Coupon Code
+                                        <i class="fas fa-plus" aria-hidden="true"></i>
+                                    </button>
+                                </h4>
+                                <div id="collapse-coupon" class="collapse" data-bs-parent="#accordion">
+                                    <form class="sx-acc__body sx-inline-form" data-sx-form novalidate>
+                                        <label for="input-coupon">Enter your coupon code</label>
+                                        <div class="sx-inline-form__row">
+                                            <input class="sx-input"
+                                                   type="text"
+                                                   name="coupon"
+                                                   id="input-coupon"
+                                                   placeholder="Enter your coupon here">
+                                            <button type="submit" id="button-coupon" class="sx-btn sx-btn--sm">
+                                                Apply Coupon
+                                            </button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                            <div class="sx-acc__item">
+                                <h4>
+                                    <button class="sx-acc__btn collapsed"
+                                            type="button"
+                                            data-bs-toggle="collapse"
+                                            data-bs-target="#collapse-voucher"
+                                            aria-expanded="false"
+                                            aria-controls="collapse-voucher">
+                                        Use Gift Certificate
+                                        <i class="fas fa-plus" aria-hidden="true"></i>
+                                    </button>
+                                </h4>
+                                <div id="collapse-voucher" class="collapse" data-bs-parent="#accordion">
+                                    <form class="sx-acc__body sx-inline-form" data-sx-form novalidate>
+                                        <label for="input-voucher">Enter your gift certificate code here</label>
+                                        <div class="sx-inline-form__row">
+                                            <input class="sx-input"
+                                                   type="text"
+                                                   name="voucher"
+                                                   id="input-voucher"
+                                                   placeholder="Enter your gift certificate code here">
+                                            <button type="submit" id="button-voucher" class="sx-btn sx-btn--sm">
+                                                Apply Gift Certificate
+                                            </button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <aside class="sx-summary" aria-label="Order summary">
+                    <p class="sx-summary__title">Order summary</p>
+                    <dl class="sx-totals">
+                        <div>
+                            <dt>Sub-Total:</dt>
+                            <dd>
+                                ₹{{ cart.get_total_price|floatformat:2 }}
+                            </dd>
+                        </div>
+                        <div class="sx-totals__grand">
+                            <dt>Total:</dt>
+                            <dd>
+                                ₹{{ cart.get_total_price|floatformat:2 }}
+                            </dd>
+                        </div>
+                    </dl>
+                    <a href="{% url 'checkout' %}" class="sx-btn sx-btn--block">
+                        Checkout
+                        <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                    </a>
+                    <a href="{% url 'product' %}" class="sx-btn sx-btn--ghost sx-btn--block">Continue Shopping</a>
+                    <p class="sx-summary__free">
+                        <i class="fas fa-truck-fast" aria-hidden="true"></i>
+                        Free shipping on qualifying orders.
+                    </p>
+                    <ul class="sx-pay sx-pay--dark" aria-label="We accept">
+                        <li>
+                            <i class="fab fa-cc-visa" aria-hidden="true"></i>
+                        </li>
+                        <li>
+                            <i class="fab fa-cc-mastercard" aria-hidden="true"></i>
+                        </li>
+                        <li>
+                            <i class="fab fa-cc-paypal" aria-hidden="true"></i>
+                        </li>
+                        <li>
+                            <i class="fab fa-cc-apple-pay" aria-hidden="true"></i>
+                        </li>
+                    </ul>
+                </aside>
+            {% else %}
+                <div class="sx-cart__main">
+                    <div class="sx-next">
+                        <h2>Your shopping bag is empty</h2>
+                        <p>You haven't added any products to your shopping cart yet.</p>
+                        <a href="{% url 'product' %}" class="sx-btn">Continue Shopping</a>
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+    </section>
+{% endblock %}

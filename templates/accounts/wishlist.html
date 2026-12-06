@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}My Wishlist | StylInto{% endblock %}
+{% block content %}
+    <section class="sx-pagehead">
+        <div class="sx-wrap">
+            <nav aria-label="Breadcrumb">
+                <ol class="sx-crumbs">
+                    <li><a href="{% url 'home' %}">Home</a></li>
+                    <li><a href="{% url 'account' %}">Account</a></li>
+                    <li aria-current="page">Wishlist</li>
+                </ol>
+            </nav>
+            <p class="sx-eyebrow">Saved for later</p>
+            <h1 class="sx-pagehead__title">Wishlist</h1>
+            <p class="sx-pagehead__lead">Your favourite pieces, saved in one place.</p>
+        </div>
+    </section>
+    <section class="sx-section sx-section--tight">
+        <div class="sx-wrap">
+            <div class="sx-grid"
+                 data-sx-wishlist
+                 data-products-url="{% url 'wishlist_products' %}">
+                <div class="sx-empty" data-wishlist-loading>
+                    <p>Loading your wishlist...</p>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}

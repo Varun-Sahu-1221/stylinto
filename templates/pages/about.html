@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}About Us | StylInto{% endblock %}
+{% block meta_description %}
+    The Stylinto story — clothes made in small runs, from fair makers, to be worn for years.
+{% endblock %}
+{% block content %}
+    <section class="sx-pagehead">
+        <div class="sx-wrap">
+            <nav aria-label="Breadcrumb">
+                <ol class="sx-crumbs">
+                    <li><a href="{% url 'home' %}">Home</a></li>
+                    <li aria-current="page">About Us</li>
+                </ol>
+            </nav>
+            <p class="sx-eyebrow">Our story</p>
+            <h1 class="sx-pagehead__title">
+                Clothes worth <em>keeping</em>.
+            </h1>
+            <p class="sx-pagehead__lead">
+                Stylinto began as a single rail of hand-picked knitwear in a New York market stall. Today we dress women, men and children in 38 countries — and we still choose every piece as if it were for that first rail.
+            </p>
+        </div>
+    </section>
+    <section class="sx-about">
+        <div class="sx-wrap sx-about__intro">
+            <div class="sx-about__media">
+                <img class="sx-about__img1"
+                     src="{% static 'images/pro9.jpg' %}"
+                     alt="Runway model in a black dress with a white hem"
+                     width="260"
+                     height="280"
+                     loading="lazy">
+                <img class="sx-about__img2"
+                     src="{% static 'images/fashion2.jpg' %}"
+                     alt="Close-up of a tan wool coat"
+                     width="555"
+                     height="265"
+                     loading="lazy">
+                <span class="sx-about__since" aria-hidden="true">
+                    <b>2012</b>since
+                </span>
+            </div>
+            <div class="sx-about__copy">
+                <h2>Made to be worn for years, not weeks</h2>
+                <p>
+                    We design in small runs, so nothing is made that nobody wants. Our knitwear comes from two family mills we have worked with since the start, and our denim is cut from organic cotton in a factory that runs on solar power.
+                </p>
+                <p>
+                    Every style is tested for a season by our own team before it reaches the shop floor. If it pills, stretches or fades too fast, it doesn't make the cut.
+                </p>
+                <a class="sx-btn" href="{% url 'product' %}">
+                    Shop the collection
+                    <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                </a>
+            </div>
+        </div>
+        <div class="sx-wrap">
+            <ul class="sx-numbers">
+                <li><b>2012</b>Opened our first stall</li>
+                <li><b>120+</b>New styles every season</li>
+                <li><b>38</b>Countries we ship to</li>
+                <li><b>4.8<i class="fas fa-star" aria-hidden="true"></i></b>From 2,300 reviews</li>
+            </ul>
+        </div>
+    </section>
+    <section class="sx-section">
+        <div class="sx-wrap">
+            <div class="sx-head sx-head--center">
+                <h2>What we stand for</h2>
+            </div>
+            <div class="sx-values">
+                <article class="sx-value">
+                    <i class="fas fa-leaf" aria-hidden="true"></i>
+                    <h3>Considered fabrics</h3>
+                    <p>
+                        Organic cotton, recycled wool blends and viscose from certified forests — listed on every product page.
+                    </p>
+                </article>
+                <article class="sx-value">
+                    <i class="fas fa-handshake" aria-hidden="true"></i>
+                    <h3>Fair makers</h3>
+                    <p>
+                        We visit every factory we work with, publish our supplier list and pay above the living wage in each region.
+                    </p>
+                </article>
+                <article class="sx-value">
+                    <i class="fas fa-rotate-left" aria-hidden="true"></i>
+                    <h3>Easy returns</h3>
+                    <p>
+                        Thirty days to change your mind, free collection from your door and refunds within five working days.
+                    </p>
+                </article>
+            </div>
+        </div>
+    </section>
+    <section class="sx-section">
+        <div class="sx-wrap sx-timeline-wrap">
+            <div class="sx-head">
+                <h2>How we got here</h2>
+                <p>Fourteen years, one rail at a time.</p>
+            </div>
+            <ol class="sx-timeline">
+                <li>
+                    <b>2012</b>
+                    <p>A market stall on Grand Street, twenty knits and a folding table.</p>
+                </li>
+                <li>
+                    <b>2016</b>
+                    <p>Our online shop opens — first order ships to Tokyo.</p>
+                </li>
+                <li>
+                    <b>2021</b>
+                    <p>Kidswear arrives, cut from the same fabrics as our adult range.</p>
+                </li>
+                <li>
+                    <b>2026</b>
+                    <p>The Autumn / Winter collection: 120 styles, all in small runs.</p>
+                </li>
+            </ol>
+        </div>
+    </section>
+    <section class="sx-cta">
+        <div class="sx-wrap sx-cta__in">
+            <p class="sx-cta__title">Questions about a piece, a size or an order?</p>
+            <div class="sx-cta__btns">
+                <a class="sx-btn sx-btn--light" href="{% url 'contact' %}">Contact us</a>
+                <a class="sx-btn sx-btn--outline-light" href="{% url 'faq' %}">Read the FAQ</a>
+            </div>
+        </div>
+    </section>
+{% endblock %}

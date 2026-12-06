@@ -1,0 +1,352 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Shop Products | StylInto{% endblock %}
+{% block content %}
+    <section class="sx-pagehead sx-pagehead--shop">
+        <div class="sx-wrap">
+            <nav aria-label="Breadcrumb">
+                <ol class="sx-crumbs">
+                    <li><a href="{% url 'home' %}">Home</a></li>
+                    <li><a href="{% url 'product' %}">Our Collection</a></li>
+                    <li aria-current="page">All Products</li>
+                </ol>
+            </nav>
+            <p class="sx-eyebrow">The collection</p>
+            <h2 class="sx-pagehead__title">Our Collection</h2>
+            <p class="sx-pagehead__lead">
+                Discover the latest fashion at StylInto. Explore our collection
+                of clothing for women, men and children.
+            </p>
+        </div>
+    </section>
+    <section class="sx-shop">
+        <div class="sx-wrap">
+            <div class="sx-subcats">
+                <h3>Refine Search</h3>
+                <ul>
+                    {% for product_type in product_types %}
+                        <li>
+                            <a href="{% url 'product' %}?product_type={{ product_type.id }}{% if category_slug %}&category={{ category_slug|urlencode }}{% endif %}{% if promotion_id %}&promotion={{ promotion_id }}{% endif %}{% if search_query %}&search={{ search_query|urlencode }}{% endif %}{% if min_price %}&min={{ min_price }}{% endif %}{% if max_price %}&max={{ max_price }}{% endif %}{% if sort_by %}&sort={{ sort_by }}{% endif %}">
+                                <span class="sx-subcats__img">
+                                    {% with sample_product=product_type.products.first %}
+                                        {% if sample_product and sample_product.image %}
+                                            <img src="{{ sample_product.image.url }}"
+                                                 alt="{{ product_type.name }}"
+                                                 loading="lazy">
+                                        {% endif %}
+                                    {% endwith %}
+                                </span>
+                                {{ product_type.name }}
+                            </a>
+                        </li>
+                    {% empty %}
+                        <li>No product types available.</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            <div class="sx-shop__layout">
+                <aside class="sx-filters" aria-label="Filters">
+                    <button type="button"
+                            class="sx-filters__close"
+                            data-sx-filters
+                            aria-label="Close filters">
+                        <i class="fas fa-xmark" aria-hidden="true"></i>
+                    </button>
+                    <div class="category">
+                        <h3>
+                            Category
+                            <i class="fas fa-angle-up"
+                               role="button"
+                               tabindex="0"
+                               aria-expanded="true"
+                               aria-label="Toggle Category"></i>
+                        </h3>
+                        <div class="box-content">
+                            {% for category in available_categories %}
+                                <label class="sx-check">
+                                    <input type="checkbox"
+                                           value="{{ category.slug }}"
+                                           {% if category_slug == category.slug %}checked{% endif %}
+                                           onchange="
+                const params = new URLSearchParams(window.location.search);
+
+                if (this.checked) {
+                    params.set('category', this.value);
+                } else {
+                    params.delete('category');
+                }
+
+                window.location.href = '?' + params.toString();
+            ">
+                                    <span>{{ category.name }}</span>
+                                </label>
+                            {% empty %}
+                                <p>No categories available.</p>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    <div class="category">
+                        <h3>
+                            Size
+                            <i class="fas fa-angle-up"
+                               role="button"
+                               tabindex="0"
+                               aria-expanded="true"
+                               aria-label="Toggle Size"></i>
+                        </h3>
+                        <div class="box-content sx-pills">
+                            <label class="sx-pill">
+                                <input type="checkbox" name="size" value="XS">
+                                <span>XS</span>
+                            </label>
+                            <label class="sx-pill">
+                                <input type="checkbox" name="size" value="S">
+                                <span>S</span>
+                            </label>
+                            <label class="sx-pill">
+                                <input type="checkbox" name="size" value="M">
+                                <span>M</span>
+                            </label>
+                            <label class="sx-pill">
+                                <input type="checkbox" name="size" value="L">
+                                <span>L</span>
+                            </label>
+                            <label class="sx-pill">
+                                <input type="checkbox" name="size" value="XL">
+                                <span>XL</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="category">
+                        <h3>
+                            Colour
+                            <i class="fas fa-angle-up"
+                               role="button"
+                               tabindex="0"
+                               aria-expanded="true"
+                               aria-label="Toggle Colour"></i>
+                        </h3>
+                        <div class="box-content sx-swatches">
+                            <label class="sx-swatch" title="Sand">
+                                <input type="checkbox" name="colour" value="Sand">
+                                <span class="sx-sw--sand"></span>
+                            </label>
+                            <label class="sx-swatch" title="Plum">
+                                <input type="checkbox" name="colour" value="Plum">
+                                <span class="sx-sw--plum"></span>
+                            </label>
+                            <label class="sx-swatch" title="Charcoal">
+                                <input type="checkbox" name="colour" value="Charcoal">
+                                <span class="sx-sw--charcoal"></span>
+                            </label>
+                            <label class="sx-swatch" title="Black">
+                                <input type="checkbox" name="colour" value="Black">
+                                <span class="sx-sw--black"></span>
+                            </label>
+                            <label class="sx-swatch" title="Ivory">
+                                <input type="checkbox" name="colour" value="Ivory">
+                                <span class="sx-sw--ivory"></span>
+                            </label>
+                            <label class="sx-swatch" title="Terracotta">
+                                <input type="checkbox" name="colour" value="Terracotta">
+                                <span class="sx-sw--terracotta"></span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="category">
+                        <h3>
+                            Price
+                            <i class="fas fa-angle-up"
+                               role="button"
+                               tabindex="0"
+                               aria-expanded="true"
+                               aria-label="Toggle Price"></i>
+                        </h3>
+                        <form method="get"
+                              action="{% url 'product' %}"
+                              class="box-content sx-price-range">
+                            {% if category_slug %}
+                                <input type="hidden" name="category" value="{{ category_slug }}">
+                            {% endif %}
+                            {% if promotion_id %}
+                                <input type="hidden" name="promotion" value="{{ promotion_id }}">
+                            {% endif %}
+                            {% if search_query %}
+                                <input type="hidden" name="search" value="{{ search_query }}">
+                            {% endif %}
+                            {% if sort_by %}
+                                <input type="hidden" name="sort" value="{{ sort_by }}">
+                            {% endif %}
+                            <label>
+                                <span class="visually-hidden">Minimum price</span>
+                                <input class="sx-input"
+                                       type="number"
+                                       name="min"
+                                       placeholder="₹ Min"
+                                       min="0"
+                                       value="{{ min_price }}">
+                            </label>
+                            <span aria-hidden="true">–</span>
+                            <label>
+                                <span class="visually-hidden">Maximum price</span>
+                                <input class="sx-input"
+                                       type="number"
+                                       name="max"
+                                       placeholder="₹ Max"
+                                       min="0"
+                                       value="{{ max_price }}">
+                            </label>
+                            <button type="submit" class="visually-hidden">Apply price filter</button>
+                        </form>
+                    </div>
+                    <a class="sx-filters__promo"
+                       href="#"
+                       aria-disabled="true"
+                       tabindex="-1"
+                       onclick="return false;"
+                       style="pointer-events: none;
+                              cursor: default">
+                        <img src="{% static 'images/pro8.jpg' %}"
+                             alt="Summer fashion collection"
+                             loading="lazy">
+                        <span><em>Up to 40% off</em> The summer edit</span>
+                    </a>
+                </aside>
+                <div class="sx-shop__main">
+                    <div class="sx-toolbar">
+                        <button type="button" class="sx-toolbar__filters" data-sx-filters>
+                            <i class="fas fa-sliders" aria-hidden="true"></i>
+                            Filters
+                        </button>
+                        <p class="sx-toolbar__count">
+                            Showing <b>{{ products|length }}</b> products
+                        </p>
+                        <div class="sx-toolbar__right">
+                            <form method="get" action="{% url 'product' %}" class="sx-sort">
+                                {% if category_slug %}
+                                    <input type="hidden" name="category" value="{{ category_slug }}">
+                                {% endif %}
+                                {% if promotion_id %}
+                                    <input type="hidden" name="promotion" value="{{ promotion_id }}">
+                                {% endif %}
+                                {% if search_query %}
+                                    <input type="hidden" name="search" value="{{ search_query }}">
+                                {% endif %}
+                                {% if min_price %}
+                                    <input type="hidden" name="min" value="{{ min_price }}">
+                                {% endif %}
+                                {% if max_price %}
+                                    <input type="hidden" name="max" value="{{ max_price }}">
+                                {% endif %}
+                                <label for="input-sort">Sort by</label>
+                                <select id="input-sort"
+                                        name="sort"
+                                        class="sx-input"
+                                        onchange="this.form.submit()">
+                                    <option value="default"
+                                            {% if sort_by == 'default' %}selected{% endif %}>Default</option>
+                                    <option value="name_asc"
+                                            {% if sort_by == 'name_asc' %}selected{% endif %}>Name (A - Z)</option>
+                                    <option value="name_desc"
+                                            {% if sort_by == 'name_desc' %}selected{% endif %}>Name (Z - A)</option>
+                                    <option value="price_asc"
+                                            {% if sort_by == 'price_asc' %}selected{% endif %}>Price (Low &gt; High)</option>
+                                    <option value="price_desc"
+                                            {% if sort_by == 'price_desc' %}selected{% endif %}>Price (High &gt; Low)</option>
+                                </select>
+                            </form>
+                            <div class="sx-view" role="group" aria-label="View">
+                                <a id="grid-view"
+                                   class="active"
+                                   aria-current="page"
+                                   aria-label="Grid view">
+                                    <i class="fas fa-grip" aria-hidden="true"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="sx-grid sx-grid--3">
+                        {% for product in products %}
+                            <article class="sx-card">
+                                <div class="sx-card__media">
+                                    <a class="sx-card__img" href="{% url 'product_detail' product.slug %}">
+                                        {% if product.image %}
+                                            <img src="{{ product.image.url }}" alt="{{ product.name }}" loading="lazy">
+                                        {% else %}
+                                            <img src="{% static 'images/img1.png' %}"
+                                                 alt="{{ product.name }}"
+                                                 loading="lazy">
+                                        {% endif %}
+                                    </a>
+                                    {% if forloop.first %}
+                                        <span class="sx-tag">New</span>
+                                    {% endif %}
+                                    <button type="button"
+                                            class="sx-card__fav"
+                                            data-wishlist-button
+                                            data-product-id="{{ product.id }}"
+                                            data-product-name="{{ product.name }}"
+                                            aria-pressed="false"
+                                            aria-label="Add {{ product.name }} to wishlist">
+                                        <i class="fa-regular fa-heart" aria-hidden="true"></i>
+                                    </button>
+                                    <div class="sx-card__quick">
+                                        <form method="post" action="{% url 'add_to_cart' product.id %}">
+                                            {% csrf_token %}
+                                            <input type="hidden" name="quantity" value="1">
+                                            <button type="submit" class="sx-quick">
+                                                <i class="fas fa-bag-shopping" aria-hidden="true"></i>
+                                                Add to cart
+                                            </button>
+                                        </form>
+                                        <a class="tv-nohref sx-quick sx-quick--icon"
+                                           aria-label="Compare {{ product.name }}">
+                                            <i class="fas fa-shuffle" aria-hidden="true"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                                <div class="sx-card__body">
+                                    <p class="sx-card__cat">
+                                        {% if product.category %}
+                                            {{ product.category.name }}
+                                        {% else %}
+                                            Fashion
+                                        {% endif %}
+                                    </p>
+                                    <p class="sx-card__name">
+                                        <a href="{% url 'product_detail' product.slug %}">{{ product.name }}</a>
+                                    </p>
+                                    <p class="sx-card__price">
+                                        {% if product.calculated_final_price < product.price %}
+                                            ₹{{ product.calculated_final_price|floatformat:2 }}
+                                            <del>₹{{ product.price|floatformat:2 }}</del>
+                                        {% else %}
+                                            ₹{{ product.calculated_final_price|floatformat:2 }}
+                                        {% endif %}
+                                    </p>
+                                </div>
+                            </article>
+                        {% empty %}
+                            <p>No products are available right now.</p>
+                        {% endfor %}
+                    </div>
+                    <nav class="sx-pages" aria-label="Pages">
+                        <a class="is-current" aria-current="page">1</a>
+                    </nav>
+                </div>
+            </div>
+            <div class="sx-about-cat">
+                <p>
+                    The products of our store have a great number of different
+                    advantages. You will be surprised by the reliability of our
+                    commodities and the highest level of our service.
+                </p>
+                <p>
+                    Our delivery and shipping system is always ready to comply
+                    with your order. We care about our clients and never let
+                    them down.
+                </p>
+            </div>
+        </div>
+    </section>
+{% endblock %}

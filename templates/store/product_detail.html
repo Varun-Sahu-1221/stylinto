@@ -1,0 +1,162 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}{{ product.name }} | StylInto{% endblock %}
+{% block content %}
+    <div class="sx-wrap sx-pd__crumbs">
+        <nav aria-label="Breadcrumb">
+            <ol class="sx-crumbs">
+                <li><a href="{% url 'home' %}">Home</a></li>
+                <li><a href="{% url 'product' %}">{{ product.category.name|default:"Products" }}</a></li>
+                <li aria-current="page">{{ product.name }}</li>
+            </ol>
+        </nav>
+    </div>
+    <section class="sx-pd">
+        <div class="sx-wrap sx-pd__in">
+            <div class="sx-gallery">
+                <div class="sx-gallery__main">
+                    {% if product.image %}
+                        <img class="changeimg"
+                             src="{{ product.image.url }}"
+                             alt="{{ product.name }}"
+                             width="400"
+                             height="300">
+                    {% endif %}
+                </div>
+                <ul class="sx-gallery__thumbs" aria-label="More product photos">
+                    {% if product.image %}
+                        <li>
+                            <button type="button"
+                                    class="sx-gallery__thumb is-active"
+                                    aria-label="Show main product image">
+                                <img class="galleryimg"
+                                     src="{{ product.image.url }}"
+                                     alt="{{ product.name }}">
+                            </button>
+                        </li>
+                    {% endif %}
+                    {% for gallery_image in product.gallery_images.all %}
+                        <li>
+                            <button type="button"
+                                    class="sx-gallery__thumb"
+                                    aria-label="Show product image {{ forloop.counter }}">
+                                <img class="galleryimg"
+                                     src="{{ gallery_image.image.url }}"
+                                     alt="{{ gallery_image.alt_text|default:product.name }}">
+                            </button>
+                        </li>
+                    {% endfor %}
+                </ul>
+            </div>
+            <div class="sx-pd__info">
+                <p class="sx-eyebrow">{{ product.category.name|default:"Fashion" }}</p>
+                <h1>{{ product.name }}</h1>
+                <div class="sx-pd__rating">
+                    <span class="sx-stars" aria-label="Not yet rated">
+                        <i class="fa-regular fa-star"></i>
+                        <i class="fa-regular fa-star"></i>
+                        <i class="fa-regular fa-star"></i>
+                        <i class="fa-regular fa-star"></i>
+                        <i class="fa-regular fa-star"></i>
+                    </span>
+                    <span>0 reviews</span>
+                </div>
+                <h2 class="price-p">
+                    {% if product.final_price < product.price %}
+                        ₹{{ product.final_price|floatformat:2 }}
+                        <del>₹{{ product.price|floatformat:2 }}</del>
+                    {% else %}
+                        ₹{{ product.final_price|floatformat:2 }}
+                    {% endif %}
+                </h2>
+                <p class="sx-pd__lead">{{ product.description }}</p>
+                <fieldset class="sx-sizes">
+                    <legend>Size</legend>
+                    <label class="sx-pill">
+                        <input type="radio" name="size" value="S"><span>S</span>
+                    </label>
+                    <label class="sx-pill">
+                        <input type="radio" name="size" value="M" checked><span>M</span>
+                    </label>
+                    <label class="sx-pill">
+                        <input type="radio" name="size" value="L"><span>L</span>
+                    </label>
+                    <label class="sx-pill">
+                        <input type="radio" name="size" value="XL"><span>XL</span>
+                    </label>
+                </fieldset>
+                <form method="post"
+                      action="{% url 'add_to_cart' product.id %}"
+                      id="product"
+                      class="sx-buy">
+                    {% csrf_token %}
+                    <div class="sx-qty">
+                        <button type="button" data-sx-qty="-1" aria-label="Decrease quantity">
+                            <i class="fas fa-minus"></i>
+                        </button>
+                        <label class="visually-hidden" for="input-quantity">Quantity</label>
+                        <input type="number"
+                               id="input-quantity"
+                               name="quantity"
+                               value="1"
+                               min="1"
+                               max="{{ product.stock }}"
+                               inputmode="numeric"
+                               required>
+                        <button type="button" data-sx-qty="1" aria-label="Increase quantity">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                    <button class="sx-btn sx-buy__cart" id="button-cart" type="submit">
+                        <i class="fas fa-bag-shopping"></i> Add to Cart
+                    </button>
+                    <button type="button"
+                            class="sx-card__fav"
+                            data-wishlist-button
+                            data-product-id="{{ product.id }}"
+                            data-product-name="{{ product.name }}"
+                            aria-pressed="false"
+                            aria-label="Add {{ product.name }} to wishlist">
+                        <i class="fa-regular fa-heart" aria-hidden="true"></i>
+                    </button>
+                </form>
+                <ul class="sx-pd__meta">
+                    <li><span>Product Code:</span> {{ product.id }}</li>
+                    <li>
+                        <span>Availability:</span>
+                        {% if product.stock > 0 %}
+                            <span class="sx-stock">In Stock</span>
+                        {% else %}
+                            <span class="sx-stock">Out of Stock</span>
+                        {% endif %}
+                    </li>
+                </ul>
+                <ul class="sx-pd__perks">
+                    <li><i class="fas fa-truck-fast"></i> Free shipping on orders over ₹75</li>
+                    <li><i class="fas fa-rotate-left"></i> Free 30-day returns</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+    <section class="sx-wrap sx-pd__tabs">
+        <ul class="nav sx-tabs" role="tablist">
+            <li class="active" role="presentation">
+                <button class="active"
+                        id="tab-description-btn"
+                        type="button"
+                        role="tab"
+                        data-bs-toggle="tab"
+                        data-bs-target="#tab-description">Description</button>
+            </li>
+        </ul>
+        <div class="tab-content">
+            <div id="tab-description" class="tab-pane active show" role="tabpanel">
+                <div class="sx-pd__desc">
+                    <div>
+                        <p>{{ product.description|linebreaks }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}

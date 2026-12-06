@@ -1,0 +1,129 @@
+{% load static %}
+<footer class="sx-footer">
+    <section class="sx-news" id="newsletter" aria-labelledby="sx-news-title">
+        <div class="sx-wrap sx-news__in">
+            <div class="sx-news__copy">
+                <p class="sx-eyebrow sx-eyebrow--light">The Stylinto list</p>
+                <p class="sx-news__title"
+                   id="sx-news-title">New drops, early access and <em>10% off</em> your first order.</p>
+            </div>
+            <form class="sx-news__form"
+                  method="post"
+                  action="{% url 'subscribe_newsletter' %}">
+                {% csrf_token %}
+                <div class="sx-news__field">
+                    <label class="visually-hidden" for="sx-news-email">Email address</label>
+                    <input type="email"
+                           id="sx-news-email"
+                           name="email"
+                           placeholder="Your email address"
+                           autocomplete="email"
+                           required>
+                    <button type="submit" class="sx-btn sx-btn--accent">Subscribe</button>
+                </div>
+                <p class="sx-news__small">No spam — one email a week. Unsubscribe any time.</p>
+                {% if messages %}
+                    {% for message in messages %}
+                        <p class="tv-form-note sx-form-note" role="status" tabindex="-1">{{ message }}</p>
+                    {% endfor %}
+                {% endif %}
+            </form>
+        </div>
+    </section>
+    <div class="sx-wrap sx-footer__main">
+        <div class="sx-footer__brand">
+            <a class="sx-footer__logo" href="{% url 'home' %}">Stylinto<span aria-hidden="true">.</span></a>
+            <p>Considered clothing for women, men and children — new pieces every Friday, made to be worn for years.</p>
+            <p class="sx-footer__contact">
+                <a href="tel:+12025550100"><i class="fas fa-phone" aria-hidden="true"></i> +91-123-456-789</a>
+                <a href="mailto:shop@stylinto.com"><i class="fa-regular fa-envelope"
+                                                      aria-hidden="true"></i> shop@stylinto.com</a>
+            </p>
+            <ul class="sx-social">
+                <li>
+                    <a class="tv-nohref" aria-label="Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+                </li>
+                <li>
+                    <a class="tv-nohref"
+                       aria-label="X (Twitter)"><i class="fab fa-x-twitter"
+                                                   aria-hidden="true"></i></a>
+                </li>
+                <li>
+                    <a class="tv-nohref" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+                </li>
+                <li>
+                    <a class="tv-nohref" aria-label="LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
+                </li>
+            </ul>
+        </div>
+        <div class="footer-block sx-fcol">
+            <h4>Information <i class="fas fa-angle-down"
+                               role="button"
+                               tabindex="0"
+                               aria-expanded="false"
+                               aria-label="Show Information links"></i></h4>
+            <ul class="list-unstyled">
+                <li><a href="{% url 'about' %}">About Us</a></li>
+                <li><a href="{% url 'faq' %}#shipping">Delivery Information</a></li>
+                <li><a href="{% url 'faq' %}#privacy">Privacy Policy</a></li>
+                <li><a href="{% url 'faq' %}#terms">Terms &amp; Conditions</a></li>
+            </ul>
+        </div>
+        <div class="footer-block sx-fcol">
+            <h4>Extras <i class="fas fa-angle-down"
+                          role="button"
+                          tabindex="0"
+                          aria-expanded="false"
+                          aria-label="Show Extras links"></i></h4>
+            <ul class="list-unstyled">
+                <li><a href="{% url 'contact' %}">Contact Us</a></li>
+                <li><a href="{% url 'faq' %}#returns">Returns</a></li>
+                <li><a href="{% url 'faq' %}#sitemap">Site Map</a></li>
+                <li><a href="{% url 'size_guide' %}">Size Guide</a></li>
+            </ul>
+        </div>
+        <div class="footer-block sx-fcol">
+            <h4>Service <i class="fas fa-angle-down"
+                           role="button"
+                           tabindex="0"
+                           aria-expanded="false"
+                           aria-label="Show Service links"></i></h4>
+            <ul class="list-unstyled">
+                <li><a href="{% url 'home' %}#brands">Brands</a></li>
+                <li><a href="{% url 'product' %}">Gift Vouchers</a></li>
+                <li><a href="{% url 'contact' %}">Affiliates</a></li>
+                <li><a href="{% url 'product' %}">Specials</a></li>
+            </ul>
+        </div>
+        <div class="footer-block sx-fcol">
+            <h4>My Account <i class="fas fa-angle-down"
+                              role="button"
+                              tabindex="0"
+                              aria-expanded="false"
+                              aria-label="Show My Account links"></i></h4>
+            <ul class="list-unstyled">
+                <li><a href="{% url 'account' %}">My Account</a></li>
+                <li><a href="{% url 'account' %}#orders">Order History</a></li>
+                <li><a href="	{% url 'wishlist' %}">Wish List</a></li>
+                <li><a href="#newsletter">Newsletter</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="sx-footer__bottom">
+        <div class="sx-wrap sx-footer__bottom-in">
+            <p class="sx-footer__credit">
+                <!--Do not remove Backlink from footer of the template. To remove it you can purchase the Backlink !-->
+                © <span id="tv-year">2026</span> Stylinto. All rights reserved.
+            </p>
+            <ul class="sx-pay" aria-label="We accept">
+                <li><i class="fab fa-cc-visa" aria-hidden="true"></i><span class="visually-hidden">Visa</span></li>
+                <li><i class="fab fa-cc-mastercard"
+                       aria-hidden="true"></i><span class="visually-hidden">Mastercard</span></li>
+                <li><i class="fab fa-cc-paypal" aria-hidden="true"></i><span class="visually-hidden">PayPal</span></li>
+                <li><i class="fab fa-cc-apple-pay"
+                       aria-hidden="true"></i><span class="visually-hidden">Apple Pay</span></li>
+            </ul>
+        </div>
+    </div>
+    <p class="sx-footer__word" aria-hidden="true">Stylinto</p>
+</footer>
