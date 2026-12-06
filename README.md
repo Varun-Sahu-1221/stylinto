@@ -2,7 +2,7 @@
 
 **StylInto** is a Django-powered fashion e-commerce platform featuring a modern shopping experience for men's, women's, and children's fashion.
 
-<escape>🌐</escape> **Live Website:** https://stylinto-gwa9wvewr-varun-sahu-1221s-projects.vercel.app/
+<escape>🌐</escape> **Live Website:** https://stylinto-pied.vercel.app
 
 ## Features
 
